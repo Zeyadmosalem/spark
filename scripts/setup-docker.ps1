@@ -33,7 +33,7 @@ function Test-Docker {
 
 Assert-Admin
 
-Write-Host "`n=== NC Spark local backend setup ===`n" -ForegroundColor Cyan
+Write-Host "`n=== Spark local backend setup ===`n" -ForegroundColor Cyan
 
 # Virtualization must be on in firmware. Everything else is fixable from here.
 if (-not (Get-CimInstance Win32_ComputerSystem).HypervisorPresent) {

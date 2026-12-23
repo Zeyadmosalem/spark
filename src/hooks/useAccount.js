@@ -8,7 +8,7 @@ import { profileChanged } from './useSession';
  *
  * `grant update (name, avatar) on public.profiles to authenticated` and the
  * profiles_update_self policy have been in place since M1, and nothing ever
- * called them — so nobody using NC Spark could change their own display name,
+ * called them — so nobody using Spark could change their own display name,
  * in any role. The grant names those two columns exactly: role and status are
  * not writable here, which is why the account page can show them without any
  * risk of offering to change them.

@@ -13,7 +13,7 @@ import { formatDate, initialOf } from '../../lib/format';
 /**
  * Your own account. One page, mounted by all four role shells.
  *
- * Nothing in NC Spark could change a display name. The database has been ready
+ * Nothing in Spark could change a display name. The database has been ready
  * for this since M1 — `grant update (name, avatar) on public.profiles to
  * authenticated` and the profiles_update_self policy — and no screen ever
  * called it, so a trainee whose name was typed wrong at signup was stuck with

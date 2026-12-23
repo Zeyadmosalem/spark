@@ -35,8 +35,8 @@ describe('ErrorBoundary', () => {
   });
 
   it('uses a custom title when given', () => {
-    render(<ErrorBoundary title="NC Spark failed to start"><Boom /></ErrorBoundary>);
-    expect(screen.getByText('NC Spark failed to start')).toBeInTheDocument();
+    render(<ErrorBoundary title="Spark failed to start"><Boom /></ErrorBoundary>);
+    expect(screen.getByText('Spark failed to start')).toBeInTheDocument();
   });
 
   it('logs the error for diagnostics', () => {

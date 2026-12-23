@@ -51,8 +51,8 @@ export default function AuthLayout({ title, subtitle, children, footer }) {
       >
         <div className="auth-form-wrap">
           <Link to="/login" className="auth-logo">
-            <span className="auth-logo-mark" aria-hidden="true">NC</span>
-            <span className="auth-logo-text">NC&nbsp;Spark</span>
+            <span className="auth-logo-mark" aria-hidden="true">S</span>
+            <span className="auth-logo-text">Spark</span>
           </Link>
 
           <div className="auth-head">

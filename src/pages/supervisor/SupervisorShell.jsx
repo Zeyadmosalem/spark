@@ -194,7 +194,7 @@ export default function SupervisorShell() {
     item.to === '/supervisor/support' ? { ...item, badge: asking } : item));
 
   return (
-    <RoleShell navItems={nav} title="NC Spark Oversight">
+    <RoleShell navItems={nav} title="Spark Oversight">
       <Routes>
         <Route index element={<Dashboard />} />
         <Route path="courses" element={<SupervisorCourses />} />

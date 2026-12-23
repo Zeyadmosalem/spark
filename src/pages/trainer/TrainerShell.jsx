@@ -39,7 +39,7 @@ export default function TrainerShell() {
   });
 
   return (
-    <RoleShell navItems={nav} title="NC Spark Teaching">
+    <RoleShell navItems={nav} title="Spark Teaching">
       <Routes>
         <Route index element={<TrainerDashboard />} />
         <Route path="courses" element={<TrainerCourses />} />

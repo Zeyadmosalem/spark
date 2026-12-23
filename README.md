@@ -1,6 +1,6 @@
 <div align="center">
 
-# NC Spark
+# Spark
 
 **Compliance training that can prove who did what.**
 

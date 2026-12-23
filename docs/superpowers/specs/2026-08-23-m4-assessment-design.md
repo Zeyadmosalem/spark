@@ -10,7 +10,7 @@ Quiz answers ship in the production bundle. Confirmed during the audit:
 `dist/assets/index-*.js`. Grading happens in the browser, so a trainee can read
 the key before answering, or set their own score.
 
-Today that only exposes prototype seed data. The moment real NC Spark
+Today that only exposes prototype seed data. The moment real Spark
 assessment content is loaded, the same path leaks it. M4 exists to close this.
 
 **The governing rule:** an answer key must never be sent to a trainee's browser,

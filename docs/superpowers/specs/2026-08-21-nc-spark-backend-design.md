@@ -1,14 +1,14 @@
-# NC Spark — Backend Design
+# Spark — Backend Design
 
 **Date:** 2026-08-21
 **Status:** Draft for review
-**Scope:** Backend architecture for NC Spark, treating the existing React prototype as the product specification.
+**Scope:** Backend architecture for Spark, treating the existing React prototype as the product specification.
 
 ---
 
 ## 1. Context
 
-NC Spark is a role-based learning management platform. The React prototype is feature-complete as a *vision*: four role portals, six activity types, quizzes with a second-attempt approval workflow, gamification, course chat, and admin CRUD. All of it runs on in-memory mock data in a single React context.
+Spark is a role-based learning management platform. The React prototype is feature-complete as a *vision*: four role portals, six activity types, quizzes with a second-attempt approval workflow, gamification, course chat, and admin CRUD. All of it runs on in-memory mock data in a single React context.
 
 This document designs the backend that replaces that mock, targeting **real trainees in production**.
 
