@@ -175,7 +175,7 @@ function SupportPage() {
  */
 export default function TraineeShell() {
   return (
-    <RoleShell navItems={NAV} title="NC Spark">
+    <RoleShell navItems={NAV} title="Spark">
       <Routes>
         <Route index element={<TraineeDashboard />} />
         <Route path="courses" element={<MyCoursesPage />} />

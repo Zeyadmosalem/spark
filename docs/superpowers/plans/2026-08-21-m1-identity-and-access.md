@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Replace NC Spark's role-picker mock login with real Supabase authentication, where roles are assigned only by admins and privilege escalation is structurally impossible.
+**Goal:** Replace Spark's role-picker mock login with real Supabase authentication, where roles are assigned only by admins and privilege escalation is structurally impossible.
 
 **Architecture:** Supabase Postgres with Row Level Security on every table as a baseline, plus Edge Functions owning every privileged write. Profiles are created by a database trigger that ignores client-supplied roles. Three independent layers (column grants, RLS `WITH CHECK`, and a trigger) prevent a user changing their own role. The React frontend gains a thin `src/api/` layer with TanStack Query, replacing direct context mutation.
 
@@ -2253,7 +2253,7 @@ const queryClient = new QueryClient({
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <ErrorBoundary title="NC Spark failed to start">
+    <ErrorBoundary title="Spark failed to start">
       <QueryClientProvider client={queryClient}>
         <AppProvider>
           <App />
@@ -2971,7 +2971,7 @@ Database tests are excluded from CI: they need a running Supabase stack. Run `np
 Replace the stock Vite template `README.md` with:
 
 ````markdown
-# NC Spark
+# Spark
 
 Role-based learning management platform. React 19 + Vite frontend, Supabase backend.
 

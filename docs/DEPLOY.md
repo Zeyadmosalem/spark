@@ -1,9 +1,9 @@
-# Deploying NC Spark
+# Deploying Spark
 
 The app is a static Vite build talking to Supabase. Any static host works;
 these steps use **Cloudflare Pages**, whose free tier permits commercial use.
 
-> Vercel's free Hobby tier is for non-commercial projects. NC Spark is a
+> Vercel's free Hobby tier is for non-commercial projects. Spark is a
 > company training product, so it does not qualify. Netlify and Cloudflare
 > Pages both allow commercial use on their free tiers.
 
@@ -11,7 +11,7 @@ these steps use **Cloudflare Pages**, whose free tier permits commercial use.
 
 1. Sign in at <https://dash.cloudflare.com> → **Workers & Pages** → **Create**
    → **Pages** → **Connect to Git**
-2. Authorise GitHub and pick `Zeyadmosalem/nc-spark`
+2. Authorise GitHub and pick `Zeyadmosalem/spark`
 3. Project name: **`nc-spark`** — this decides the URL, `nc-spark.pages.dev`
 
 ## 2. Build settings

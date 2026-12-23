@@ -148,12 +148,12 @@ function loginPage(request, message = '', csrf = '') {
   const next = safeNext(new URL(request.url).searchParams.get('next'));
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NC Spark sign in</title>
+<title>Spark sign in</title>
 <style>
 :root{color-scheme:light;font:16px system-ui,sans-serif;background:#f4f1ea;color:#17202a}
 body{display:grid;min-height:100vh;place-items:center;margin:0}main{width:min(22rem,calc(100% - 2rem));padding:2rem;background:#fff;border:1px solid #d8d2c8;border-radius:8px;box-shadow:0 12px 40px #17202a14}
 h1{margin-top:0;font-size:1.5rem}label{display:block;margin:1rem 0 .35rem;font-weight:650}input,button{box-sizing:border-box;width:100%;padding:.75rem;font:inherit;border:1px solid #a9a39a;border-radius:5px}button{margin-top:1.25rem;border-color:#002f6c;background:#002f6c;color:#fff;cursor:pointer}.error{color:#a32621}.muted{color:#5f666d}
-</style></head><body><main><h1>NC Spark</h1><p class="muted">Sign in with your assigned account.</p>
+</style></head><body><main><h1>Spark</h1><p class="muted">Sign in with your assigned account.</p>
 ${message ? `<p class="error" role="alert">${escapeHtml(message)}</p>` : ''}
 <form method="post" action="/__auth/login"><input type="hidden" name="next" value="${escapeHtml(next)}">
 <input type="hidden" name="csrf" value="${escapeHtml(csrf)}">

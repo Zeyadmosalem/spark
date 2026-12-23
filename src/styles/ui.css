@@ -1,5 +1,5 @@
 /* =============================================
-   NC SPARK — shared UI primitives
+   SPARK — shared UI primitives
    ---------------------------------------------
    Layered on top of globals.css. Everything here backs a component in
    src/components/ui/, and exists because the same pattern had been inline-

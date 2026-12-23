@@ -18,7 +18,7 @@ export default function PendingApprovalPage({ status = 'pending' }) {
         icon: 'blocked',
         tone: 'danger',
         title: 'Account suspended',
-        body: 'Your access has been suspended, so nothing in NC Spark will open.',
+        body: 'Your access has been suspended, so nothing in Spark will open.',
         next: 'An administrator can reinstate it. Contact them if you believe this is a mistake — your progress is not deleted while an account is suspended.',
       }
     : {

@@ -243,7 +243,7 @@ export default function AdminShell() {
     (item.to === '/admin/support' ? { ...item, badge: asking } : item));
 
   return (
-    <RoleShell navItems={nav} title="NC Spark Admin">
+    <RoleShell navItems={nav} title="Spark Admin">
       <Routes>
         <Route index element={<Dashboard />} />
         <Route path="users" element={<UserManager />} />

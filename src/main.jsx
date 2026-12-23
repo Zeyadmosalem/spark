@@ -19,7 +19,7 @@ const queryClient = new QueryClient({
 // server now, so the only thing left worth providing globally is the theme.
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <ErrorBoundary title="NC Spark failed to start">
+    <ErrorBoundary title="Spark failed to start">
       <QueryClientProvider client={queryClient}>
         <ThemeProvider>
           <App />

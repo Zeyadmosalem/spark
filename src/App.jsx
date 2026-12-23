@@ -45,7 +45,7 @@ function AppRoutes() {
   const location = useLocation();
 
   if (status === 'loading') {
-    return <PageSkeleton label="Loading NC Spark" stats={0} rows={3} />;
+    return <PageSkeleton label="Loading Spark" stats={0} rows={3} />;
   }
 
   // An account that exists but is not active gets no route into the app at

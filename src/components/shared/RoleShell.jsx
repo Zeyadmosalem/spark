@@ -14,7 +14,7 @@ import { pageTransition } from '../../lib/motion';
  *   div, so a screen reader's "jump to main content" did nothing.
  * - No skip link. Every navigation meant tabbing through the whole sidebar
  *   again before reaching anything on the page.
- * - No page title. `document.title` said "NC Spark" on all thirty screens, so
+ * - No page title. `document.title` said "Spark" on all thirty screens, so
  *   browser tabs, history and window switchers were indistinguishable.
  *
  * On a route change it also moves focus to the main region. Without that a

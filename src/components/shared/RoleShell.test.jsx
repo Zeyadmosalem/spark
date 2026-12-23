@@ -23,7 +23,7 @@ const NAV = [
 
 const show = (path = '/admin') => render(
   <MemoryRouter initialEntries={[path]}>
-    <RoleShell navItems={NAV} title="NC Spark Admin">
+    <RoleShell navItems={NAV} title="Spark Admin">
       <Routes>
         <Route path="/admin" element={<h1>Overview</h1>} />
         <Route path="/admin/users" element={<h1>People</h1>} />
@@ -66,18 +66,18 @@ describe('landmarks', () => {
 
 describe('the document title', () => {
   /**
-   * Every one of the thirty screens said "NC Spark". Browser tabs, history
+   * Every one of the thirty screens said "Spark". Browser tabs, history
    * entries and window switchers were all indistinguishable from each other.
    */
   it('names the page and the portal', () => {
     show();
-    expect(document.title).toBe('Dashboard · NC Spark Admin');
+    expect(document.title).toBe('Dashboard · Spark Admin');
   });
 
   it('follows a navigation', async () => {
     show();
     await userEvent.click(screen.getByRole('link', { name: 'User Management' }));
-    await waitFor(() => expect(document.title).toBe('User Management · NC Spark Admin'));
+    await waitFor(() => expect(document.title).toBe('User Management · Spark Admin'));
   });
 
   /**
@@ -86,12 +86,12 @@ describe('the document title', () => {
    */
   it('resolves a nested route to its section, not to the dashboard', () => {
     show('/admin/content/c1');
-    expect(document.title).toBe('Curriculum · NC Spark Admin');
+    expect(document.title).toBe('Curriculum · Spark Admin');
   });
 
   it('falls back to the portal name for a path no nav entry covers', () => {
     show('/admin/nowhere');
-    expect(document.title).toBe('NC Spark Admin');
+    expect(document.title).toBe('Spark Admin');
   });
 });
 

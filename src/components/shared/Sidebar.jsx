@@ -66,9 +66,9 @@ export default function Sidebar({ navItems, footerExtra }) {
       transition={SPRING_SOFT}
     >
       <div className="sidebar-logo">
-        <div className="sidebar-logo-mark" aria-hidden="true">NC</div>
+        <div className="sidebar-logo-mark" aria-hidden="true">S</div>
         <div className="sidebar-logo-text">
-          <strong>NC Spark</strong>
+          <strong>Spark</strong>
           <span>{ROLE_LABEL[profile?.role] ?? 'Portal'}</span>
         </div>
       </div>
