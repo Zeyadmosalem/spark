@@ -130,7 +130,7 @@ export default function AllowedDomains() {
           <input
             id="new-domain"
             className="input-field"
-            placeholder="niagaracollege.ca"
+            placeholder="yourcompany.com"
             value={value}
             onChange={(e) => setValue(e.target.value)}
             aria-describedby="new-domain-hint"

@@ -8,9 +8,10 @@ Last reviewed: 2026-08-30, after a readiness check against the live project
 that turned up nothing wrong with the code and four things missing from the
 deployment — B23 to B26 below.
 
-Nothing in the running app reads invented data. The site is live at
-`https://nc-spark-gate.ncspark.workers.dev` — the older
-`nc-spark.ncspark.workers.dev` in this file was dead and returned 404.
+Nothing in the running app reads invented data. The hosted site this list was
+written against (`nc-spark-gate.ncspark.workers.dev`) no longer exists as of
+2026-12-26. The public demo at <https://zeyadmosalem.github.io/spark/> runs on
+made-up data in the browser and is built from `demo/`.
 
 ## Next sprint
 

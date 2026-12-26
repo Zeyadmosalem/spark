@@ -73,7 +73,7 @@ export default function AuthLayout({ title, subtitle, children, footer }) {
           animate={{ opacity: 1, x: 0 }}
           transition={SPRING_SOFT}
         >
-          <p className="auth-brand-eyebrow">Niagara College · Compliance training</p>
+          <p className="auth-brand-eyebrow">Compliance training for teams</p>
           <p className="auth-brand-lead">
             Everything a cohort has to complete, and proof that they did.
           </p>

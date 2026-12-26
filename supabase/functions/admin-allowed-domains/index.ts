@@ -51,7 +51,7 @@ Deno.serve(async (req) => {
     // allowlisting nothing. Normalise before validating.
     const normalised = String(domain ?? '').trim().toLowerCase().replace(/^@/, '');
     if (!DOMAIN.test(normalised)) {
-      throw new HttpError(400, `"${domain}" is not a valid domain. Use the part after the @, such as niagaracollege.ca`);
+      throw new HttpError(400, `"${domain}" is not a valid domain. Use the part after the @, such as yourcompany.com`);
     }
 
     if (action === 'add') {

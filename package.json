@@ -1,5 +1,5 @@
 {
-  "name": "nc-spark",
+  "name": "spark",
   "private": true,
   "license": "UNLICENSED",
   "version": "0.0.0",
@@ -7,6 +7,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "demo:dev": "vite --config demo/vite.demo.config.js",
+    "demo:build": "vite build --config demo/vite.demo.config.js",
     "build:worker": "npm run build && npx wrangler deploy",
     "lint": "oxlint",
     "preview": "vite preview",

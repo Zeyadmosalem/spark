@@ -30,7 +30,11 @@ const KEYS = [
 // Where the deployment actually is. Every link Supabase mails -- password
 // reset, address confirmation -- is built from site_url, and a redirect the
 // app asks for is honoured only if it matches site_url or uri_allow_list.
-const SITE = 'https://nc-spark-gate.ncspark.workers.dev';
+const SITE = process.env.SITE_URL;
+if (!SITE) {
+  console.error('Set SITE_URL to the deployment address, e.g. SITE_URL=https://training.example.com');
+  process.exit(1);
+}
 const SNAPSHOT = 'scripts/.auth-config.before.json';
 
 /**

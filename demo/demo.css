@@ -1,0 +1,51 @@
+/* Only the demo's own chrome. The app underneath is styled by src/styles. */
+#demo-bar, #demo-welcome { font-family: var(--font-body, system-ui, sans-serif); }
+#demo-bar[hidden], #demo-welcome[hidden] { display: none; }
+
+#demo-bar {
+  position: fixed; inset: auto 0 0; z-index: 2147483000;
+  display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; align-items: center; justify-content: center;
+  padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom));
+  background: #00204a; color: #dbe7f5; border-top: 1px solid #1a4f8b; font-size: 0.8125rem; line-height: 1.35;
+}
+#demo-bar b { color: #fff; }
+#demo-bar .demo-switch { display: flex; gap: 0.35rem; }
+#demo-bar button {
+  font: inherit; min-height: 2rem; padding: 0.25rem 0.7rem; border-radius: 6px; cursor: pointer;
+  background: transparent; color: #dbe7f5; border: 1px solid #3b6ca5;
+}
+#demo-bar button:hover { background: #0b3568; }
+#demo-bar button[aria-pressed='true'] { background: #fff; border-color: #fff; color: #002f6c; font-weight: 600; }
+#demo-bar button:focus-visible, #demo-welcome button:focus-visible { outline: 3px solid #33b5e8; outline-offset: 2px; }
+body { padding-bottom: 3.5rem; }
+#demo-welcome:focus { outline: none; }
+
+#demo-welcome {
+  position: fixed; inset: 0; z-index: 2147483001; overflow-y: auto; display: grid; padding: 1.5rem;
+  background: linear-gradient(135deg, #00204a, #003e7e 60%, #006a9e); color: #fff;
+}
+.demo-welcome-inner { width: min(46rem, 100%); margin: auto; }
+.demo-brand { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 2rem; font-weight: 700; font-size: 1.125rem; }
+.demo-mark { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 8px; background: #fff; color: #002f6c; }
+#demo-welcome h1 { margin: 0; font-family: var(--font-display); color: #fff; font-size: clamp(1.75rem, 1.2rem + 2.6vw, 2.75rem); line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
+.demo-lead { margin: 1rem 0 2rem; max-width: 34rem; font-size: 1.0625rem; line-height: 1.5; color: #dbe7f5; }
+.demo-roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0.75rem; }
+.demo-roles button {
+  display: grid; gap: 0.2rem; align-content: start; padding: 1rem 1.1rem; text-align: start; font: inherit; cursor: pointer;
+  color: #002f6c; background: #fff; border: 0; border-radius: 10px;
+}
+.demo-roles button:hover { background: #e4f3fb; }
+.demo-roles strong { font-size: 1.0625rem; }
+.demo-roles span { color: #3f4c5f; font-size: 0.9375rem; line-height: 1.4; }
+.demo-link { margin-top: 1.25rem; padding: 0.5rem 0; font: inherit; color: #dbe7f5; background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+@media (max-width: 40rem) {
+  #demo-bar .demo-note { display: none; }
+  #demo-bar .demo-switch { width: 100%; justify-content: space-between; gap: 0.25rem; }
+  #demo-bar button { padding-inline: 0.45rem; font-size: 0.75rem; }
+  .demo-brand { margin-bottom: 1.25rem; }
+  .demo-lead { margin-bottom: 1.25rem; }
+}
+
+/* The rail is as tall as the window, so keep its footer clear of the bar. */
+@media (min-width: 901px) { .sidebar { height: calc(100dvh - 3.1rem) !important; min-height: 0 !important; } }

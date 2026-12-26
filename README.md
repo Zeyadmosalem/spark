@@ -18,7 +18,7 @@ and be right.
 
 <img src="docs/screenshots/trainee-dashboard.png" alt="A trainee's dashboard: overall progress, courses in flight, and a card per enrolment" width="900">
 
-**[Try the live demo →](https://zeyadmosalem.github.io/portfolio/demos/nc-spark/)** It runs in your browser on made-up data, with a role switcher for trainee, trainer, supervisor and admin. Nothing reaches a real server.
+**[Try the live demo →](https://zeyadmosalem.github.io/spark/)** It runs in your browser on made-up data, with a role switcher for trainee, trainer, supervisor and admin. Nothing reaches a real server.
 
 </div>
 
@@ -264,7 +264,12 @@ Workers. [docs/DEPLOY.md](docs/DEPLOY.md) covers the whole path: connecting the
 repository, build settings, environment variables, and telling the backend
 about the new origin afterwards.
 
-Two things are easy to miss, and both fail loudly:
+The public demo is separate. `.github/workflows/demo.yml` builds `demo/` and
+publishes it to <https://zeyadmosalem.github.io/spark/> on every push to `main`.
+It swaps Supabase for an in-browser stand-in, so it needs no credentials. Run it
+locally with `npm run demo:dev`.
+
+Two things are easy to miss when deploying the app, and both fail loudly:
 
 - Worker secrets are **runtime** variables; Vite needs **build** ones. Setting
   only the first gives you a site that builds and cannot sign anybody in.
