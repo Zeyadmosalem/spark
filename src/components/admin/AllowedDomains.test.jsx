@@ -31,10 +31,10 @@ beforeEach(() => {
 describe('the list', () => {
   it('shows each domain and what it means', () => {
     mocks.useAllowedDomains.mockReturnValue(query([
-      { domain: 'niagaracollege.ca', createdAt: '2026-01-01T00:00:00Z' },
+      { domain: 'yourcompany.com', createdAt: '2026-01-01T00:00:00Z' },
     ]));
     render(<AllowedDomains />);
-    const row = screen.getByText('@niagaracollege.ca').closest('.data-row');
+    const row = screen.getByText('@yourcompany.com').closest('.data-row');
     expect(within(row).getByText('signs in without review')).toBeInTheDocument();
   });
 
@@ -59,9 +59,9 @@ describe('the list', () => {
 describe('adding one', () => {
   it('sends what was typed', async () => {
     render(<AllowedDomains />);
-    await userEvent.type(screen.getByLabelText('Allow a domain'), 'niagaracollege.ca');
+    await userEvent.type(screen.getByLabelText('Allow a domain'), 'yourcompany.com');
     await userEvent.click(screen.getByRole('button', { name: 'Allow' }));
-    expect(varsOf(mocks.add)).toEqual({ domain: 'niagaracollege.ca' });
+    expect(varsOf(mocks.add)).toEqual({ domain: 'yourcompany.com' });
   });
 
   it('will not submit an empty field', () => {
@@ -95,7 +95,7 @@ describe('adding one', () => {
 describe('removing one', () => {
   beforeEach(() => {
     mocks.useAllowedDomains.mockReturnValue(query([
-      { domain: 'niagaracollege.ca', createdAt: '2026-01-01T00:00:00Z' },
+      { domain: 'yourcompany.com', createdAt: '2026-01-01T00:00:00Z' },
     ]));
   });
 
@@ -122,7 +122,7 @@ describe('removing one', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Remove' }));
     const confirm = screen.getAllByRole('button', { name: 'Remove' })[0];
     await userEvent.click(confirm);
-    expect(varsOf(mocks.remove)).toEqual({ domain: 'niagaracollege.ca' });
+    expect(varsOf(mocks.remove)).toEqual({ domain: 'yourcompany.com' });
   });
 
   it('can be backed out of', async () => {

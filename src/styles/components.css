@@ -1336,20 +1336,32 @@ input[type='radio'] {
     padding: var(--sp-2) var(--sp-3);
     border-inline-end: 0;
     border-bottom: 1px solid var(--sidebar-border);
-    overflow-x: auto;
+    flex-wrap: wrap;
+    row-gap: var(--sp-1);
   }
 
   .sidebar-logo { padding: 0; }
   .sidebar-logo-text { display: none; }
 
+  /* Its own row, with the labels kept. Icons alone make somebody guess, and
+     a row that scrolls sideways fits any number of sections. */
   .sidebar-nav {
-    flex-direction: row;
+    order: 3;
+    flex: 1 0 100%;
+    min-width: 0;
+    flex-flow: row nowrap;
     gap: 0.15rem;
+    padding: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
   .sidebar-section-label { display: none; }
-  .sidebar-link-label { display: none; }
-  .sidebar-link-content { padding-inline: 0.6rem; }
+  .sidebar-link { flex: 0 0 auto; }
+  .sidebar-link-content {
+    height: 2.75rem;
+    padding-inline: 0.75rem;
+  }
 
   .sidebar-footer {
     flex-direction: row;
@@ -1403,6 +1415,10 @@ input[type='radio'] {
   gap: var(--gap-lg);
   flex-wrap: wrap;
 }
+
+/* A basis, so on a phone the button drops below the heading instead of
+   squeezing it into a column one word wide. */
+.hero-inner > .grow { flex-basis: 14rem; }
 
 .hero-eyebrow {
   font-size: var(--text-2xs);

@@ -105,11 +105,11 @@ if it matches `site_url` or `uri_allow_list`. Both ship as the Supabase
 default, which is `http://localhost:3000` and nothing:
 
 ```bash
-node scripts/harden-auth.mjs show     # what the project has now
-node scripts/harden-auth.mjs apply    # set them, keeping a snapshot to revert to
+SITE_URL=https://your-address node scripts/harden-auth.mjs show     # what the project has now
+SITE_URL=https://your-address node scripts/harden-auth.mjs apply    # set them, keeping a snapshot to revert to
 ```
 
-Change the `SITE` constant in that script when the deployment moves. Leave it
+Run it again with the new `SITE_URL` when the deployment moves. Skip that
 and the app still works perfectly, right up until somebody forgets a password
 — the mail arrives and its link points at a machine that is not theirs.
 

@@ -5,7 +5,7 @@
    SPARK — Global Design System (Blue Theme)
    ============================================= */
 :root {
-  /* Brand — Niagara College KSA Blue Palette */
+  /* Brand — blue palette */
   --brand-primary: #002F6C;
   --brand-accent: #00A3E0;
   --brand-secondary: #003E7E;
@@ -868,31 +868,6 @@ textarea.input-field {
     flex-wrap: wrap;
     gap: 0.5rem;
     padding: var(--sp-3);
-  }
-  .sidebar-link {
-    padding: 0.5rem 1rem;
-    flex: 1 1 auto;
-    justify-content: center;
-  }
-  /*
-   * Hidden from view, NOT from assistive technology. display:none removes the
-   * label from the accessibility tree, which left the mobile nav as six links
-   * announcing nothing but an emoji — and an emoji is announced by its Unicode
-   * name, so "Dashboard" became "house with garden".
-   */
-  .sidebar-link span:not(.chip) {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-  .sidebar-section-label {
-    display: none;
   }
   .sidebar-user {
     display: none; /* Hide user profile at bottom of sidebar on mobile */

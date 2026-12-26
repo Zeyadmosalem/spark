@@ -12,13 +12,16 @@
 // checks the two properties that actually decide what a stranger can do if
 // they find the Supabase project directly.
 //
-// Usage: npm run verify:gate
-//        SITE_URL=https://... npm run verify:gate
+// Usage: SITE_URL=https://... npm run verify:gate
 
 import { readFileSync, existsSync } from 'node:fs';
 import { createClient } from '@supabase/supabase-js';
 
-const SITE = process.env.SITE_URL ?? 'https://nc-spark-gate.ncspark.workers.dev';
+const SITE = process.env.SITE_URL;
+if (!SITE) {
+  console.error('Set SITE_URL to the deployment to check, e.g. SITE_URL=https://training.example.com');
+  process.exit(1);
+}
 
 let failures = 0;
 let warnings = 0;
