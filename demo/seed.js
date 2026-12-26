@@ -14,10 +14,10 @@ const id = (prefix) => {
 };
 
 export const DEMO_ACCOUNTS = [
-  { email: 'trainee@ncspark.example', role: 'trainee', label: 'Trainee' },
-  { email: 'trainer@ncspark.example', role: 'trainer', label: 'Trainer' },
-  { email: 'supervisor@ncspark.example', role: 'supervisor', label: 'Supervisor' },
-  { email: 'admin@ncspark.example', role: 'admin', label: 'Admin' },
+  { email: 'trainee@spark.example', role: 'trainee', label: 'Trainee' },
+  { email: 'trainer@spark.example', role: 'trainer', label: 'Trainer' },
+  { email: 'supervisor@spark.example', role: 'supervisor', label: 'Supervisor' },
+  { email: 'admin@spark.example', role: 'admin', label: 'Admin' },
 ];
 
 const reading = (title, body, minutes = 4, xp = 10) => ({ type: 'reading', title, xp, content: { body, estimatedMinutes: minutes } });
@@ -155,16 +155,16 @@ const COURSES = [
 ];
 
 const PEOPLE = [
-  { key: 'admin', name: 'Laila Hassan', email: 'admin@ncspark.example', role: 'admin', avatar: 'LH', joined: 60 },
-  { key: 'karim', name: 'Karim Adel', email: 'supervisor@ncspark.example', role: 'supervisor', avatar: 'KA', joined: 55 },
-  { key: 'omar', name: 'Omar Farouk', email: 'trainer@ncspark.example', role: 'trainer', avatar: 'OF', joined: 50 },
-  { key: 'nour', name: 'Nour El-Din', email: 'nour.trainer@ncspark.example', role: 'trainer', avatar: 'NE', joined: 50 },
-  { key: 'sara', name: 'Sara Mahmoud', email: 'trainee@ncspark.example', role: 'trainee', avatar: 'SM', joined: 30 },
-  { key: 'youssef', name: 'Youssef Ali', email: 'youssef@ncspark.example', role: 'trainee', avatar: 'YA', joined: 28 },
-  { key: 'mariam', name: 'Mariam Saeed', email: 'mariam@ncspark.example', role: 'trainee', avatar: 'MS', joined: 27 },
-  { key: 'ahmed', name: 'Ahmed Nabil', email: 'ahmed@ncspark.example', role: 'trainee', avatar: 'AN', joined: 25 },
-  { key: 'hana', name: 'Hana Fathy', email: 'hana@ncspark.example', role: 'trainee', avatar: 'HF', joined: 20 },
-  { key: 'tarek', name: 'Tarek Mostafa', email: 'tarek@ncspark.example', role: 'trainee', avatar: 'TM', joined: 2, status: 'pending' },
+  { key: 'admin', name: 'Laila Hassan', email: 'admin@spark.example', role: 'admin', avatar: 'LH', joined: 60 },
+  { key: 'karim', name: 'Karim Adel', email: 'supervisor@spark.example', role: 'supervisor', avatar: 'KA', joined: 55 },
+  { key: 'omar', name: 'Omar Farouk', email: 'trainer@spark.example', role: 'trainer', avatar: 'OF', joined: 50 },
+  { key: 'nour', name: 'Nour El-Din', email: 'nour.trainer@spark.example', role: 'trainer', avatar: 'NE', joined: 50 },
+  { key: 'sara', name: 'Sara Mahmoud', email: 'trainee@spark.example', role: 'trainee', avatar: 'SM', joined: 30 },
+  { key: 'youssef', name: 'Youssef Ali', email: 'youssef@spark.example', role: 'trainee', avatar: 'YA', joined: 28 },
+  { key: 'mariam', name: 'Mariam Saeed', email: 'mariam@spark.example', role: 'trainee', avatar: 'MS', joined: 27 },
+  { key: 'ahmed', name: 'Ahmed Nabil', email: 'ahmed@spark.example', role: 'trainee', avatar: 'AN', joined: 25 },
+  { key: 'hana', name: 'Hana Fathy', email: 'hana@spark.example', role: 'trainee', avatar: 'HF', joined: 20 },
+  { key: 'tarek', name: 'Tarek Mostafa', email: 'tarek@spark.example', role: 'trainee', avatar: 'TM', joined: 2, status: 'pending' },
 ];
 
 /*
@@ -212,7 +212,7 @@ export function seedDatabase() {
   }
   db.supervisor_trainers.push({ supervisor_id: who.karim.id, trainer_id: who.omar.id, created_at: ago(50) });
   db.supervisor_trainers.push({ supervisor_id: who.karim.id, trainer_id: who.nour.id, created_at: ago(50) });
-  db.allowed_domains.push({ domain: 'ncspark.example', created_at: ago(60) });
+  db.allowed_domains.push({ domain: 'spark.example', created_at: ago(60) });
 
   const course = {};
   for (const c of COURSES) {

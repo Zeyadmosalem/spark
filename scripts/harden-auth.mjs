@@ -2,8 +2,8 @@
 // the security audit (S1-S3), and the deployment settings without which the
 // password-reset mail points somewhere that is not the site (S4-S6).
 //
-//   node scripts/harden-auth.mjs          # show current values, change nothing
-//   node scripts/harden-auth.mjs apply    # apply them
+//   SITE_URL=https://... node scripts/harden-auth.mjs          # show current values, change nothing
+//   SITE_URL=https://... node scripts/harden-auth.mjs apply    # apply them
 //   node scripts/harden-auth.mjs revert   # put back what was there before
 //
 // These are project settings rather than schema, so they are not a migration
@@ -31,7 +31,7 @@ const KEYS = [
 // reset, address confirmation -- is built from site_url, and a redirect the
 // app asks for is honoured only if it matches site_url or uri_allow_list.
 const SITE = process.env.SITE_URL;
-if (!SITE) {
+if (!SITE && process.argv[2] !== 'revert') {
   console.error('Set SITE_URL to the deployment address, e.g. SITE_URL=https://training.example.com');
   process.exit(1);
 }
@@ -112,7 +112,7 @@ const before = await read();
 if (mode === 'show') {
   show('current:', before);
   show('would become:', { ...before, ...HARDENED });
-  console.log('\nRun `node scripts/harden-auth.mjs apply` to apply.');
+  console.log('\nRun it again with `apply` to apply.');
 } else if (mode === 'apply') {
   // Written before the change, so revert has something to go back to even if
   // the process dies partway. Keys already recorded keep their first reading:

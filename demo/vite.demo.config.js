@@ -31,7 +31,7 @@ export default defineConfig({
   plugins: [
     react(),
     {
-      name: 'nc-spark-demo',
+      name: 'spark-demo',
       enforce: 'pre',
       resolveId(id) {
         if (id === '@supabase/supabase-js' || id.startsWith('jsr:@supabase/supabase-js')) return mock;

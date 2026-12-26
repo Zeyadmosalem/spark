@@ -1,5 +1,5 @@
 /* What the demo adds around the app: a welcome screen to pick a role, and a strip to switch role or reset. */
-import { demoSignInAs, resetDemo, demoSession, demoProfiles } from './supabase-mock.js';
+import { demoSignInAs, resetDemo, demoSession, demoProfiles, onDemoAuth } from './supabase-mock.js';
 import { DEMO_ACCOUNTS } from './seed.js';
 import './demo.css';
 
@@ -19,7 +19,8 @@ const el = (tag, props = {}, ...children) => {
 async function enterAs(email) {
   await demoSignInAs(email);
   location.hash = '#/';
-  setTimeout(render, 50);
+  focusPressed = true;
+  render();
 }
 
 /* ---------------------------------------------------------------- welcome -- */
@@ -30,6 +31,8 @@ welcome.setAttribute('aria-modal', 'true');
 welcome.setAttribute('aria-labelledby', 'demo-welcome-title');
 
 let dismissed = false;
+// Set when a role is picked: that button is about to be replaced, so its twin takes the focus.
+let focusPressed = false;
 
 const signInLink = el('button', { type: 'button', className: 'demo-link', textContent: 'Show me the sign-in page instead' });
 signInLink.onclick = () => { dismissed = true; render(); document.getElementById('demo-bar').querySelector('button')?.focus(); };
@@ -61,6 +64,7 @@ function render() {
   document.getElementById('root').inert = !welcome.hidden;
   if (wasHidden && !welcome.hidden) welcome.focus({ preventScroll: true });
 
+  const hadFocus = focusPressed || bar.contains(document.activeElement);
   const reset = el('button', { type: 'button', textContent: 'Reset' });
   reset.onclick = () => { resetDemo(); location.hash = '#/login'; location.reload(); };
 
@@ -73,8 +77,14 @@ function render() {
       return b;
     }), reset),
   );
+  if (hadFocus && !bar.hidden) bar.querySelector('[aria-pressed="true"]')?.focus();
+  focusPressed = false;
 }
 
 document.body.append(welcome, bar);
 render();
-window.addEventListener('hashchange', render);
+// Not hashchange: the router uses pushState, which never fires it.
+onDemoAuth((event) => {
+  if (event === 'SIGNED_OUT') dismissed = false;
+  render();
+});

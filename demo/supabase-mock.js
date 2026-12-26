@@ -9,8 +9,8 @@
  */
 import { seedDatabase } from './seed.js';
 
-const STORE_KEY = 'nc-spark-demo-db-v1';
-const SESSION_KEY = 'nc-spark-demo-session-v1';
+const STORE_KEY = 'spark-demo-db-v1';
+const SESSION_KEY = 'spark-demo-session-v1';
 
 /* ------------------------------------------------------------------ store -- */
 
@@ -707,7 +707,7 @@ const ENV = {
   SUPPORT_MASTER_KEY: demoMasterKey(),
 };
 function demoMasterKey() {
-  const k = 'nc-spark-demo-master-key';
+  const k = 'spark-demo-master-key';
   try {
     const have = localStorage.getItem(k);
     if (have) return have;
@@ -785,3 +785,5 @@ export function createClient(_url, key) {
 }
 export const demoProfiles = () => table('profiles');
 export { readSession as demoSession };
+/** Tells the demo's own bar when somebody signs in or out, however they did it. */
+export const onDemoAuth = (cb) => { authListeners.add(cb); };

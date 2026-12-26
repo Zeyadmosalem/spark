@@ -216,7 +216,7 @@ worker/         the Cloudflare Worker access gate in front of the whole site
 | `npm run test:db` | RLS policies and Edge Functions, against a real database |
 | `npm run verify:m3` | Live end-to-end check of the learning loop |
 | `npm run verify:m4` | Live check of assessment integrity, including a grep of the built bundle |
-| `npm run verify:gate` | Live check of the access gate on a deployment |
+| `SITE_URL=https://... npm run verify:gate` | Live check of the access gate on a deployment |
 | `npm run lint` | oxlint |
 | `npm run build` | Production build |
 
